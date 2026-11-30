@@ -17,6 +17,13 @@ def main():
     with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
 
+    # Verify the write by reading back: the file must hold exactly the
+    # intended line, a single line with no trailing newline.
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    assert written == LINE, "entry.txt content mismatch"
+    assert "\n" not in written, "entry must be a single line"
+
 
 if __name__ == "__main__":
     main()
